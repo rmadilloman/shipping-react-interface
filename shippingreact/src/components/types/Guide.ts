@@ -1,11 +1,13 @@
+export type GuideStatus = "Pendiente" | "En transito" | "Entregado";
+
 export interface HistoryEntry {
-  estado: string;
+  estado: GuideStatus;
   fecha: string;
 }
 
 export interface Guide {
   id: string;
-  estado: string;
+  estado: GuideStatus;
   origen: string;
   destino: string;
   destinatario: string;

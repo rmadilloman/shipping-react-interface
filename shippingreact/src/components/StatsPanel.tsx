@@ -1,11 +1,10 @@
 import React from 'react';
-import { Guide } from './types/Guide';
+import { useSelector } from 'react-redux';
+import { RootState } from '../store/store';
 
-interface StatsPanelProps {
-  guides: Guide[];
-}
+const StatsPanel: React.FC = () => {
+  const guides = useSelector((state: RootState) => state.guides.guides);
 
-const StatsPanel: React.FC<StatsPanelProps> = ({ guides }) => {
   const total = guides.length;
   const enTransito = guides.filter(g => g.estado === "En transito").length;
   const entregadas = guides.filter(g => g.estado === "Entregado").length;

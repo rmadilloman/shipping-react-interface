@@ -9,9 +9,9 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="footer__links">
-          <a href="#" className="footer__link">Contacto</a>
-          <a href="#" className="footer__link">Politica de Privacidad</a>
-          <a href="#" className="footer__link">Terminos de Uso</a>
+          <a href="#estado" className="footer__link">Contacto</a>
+          <a href="#estado" className="footer__link">Politica de Privacidad</a>
+          <a href="#estado" className="footer__link">Terminos de Uso</a>
         </div>
 
         <p className="footer__copyright">

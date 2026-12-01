@@ -1,17 +1,17 @@
 import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { RootState } from '../store/store';
+import { updateGuideStatus } from '../store/guidesSlice';
 import { Guide } from './types/Guide';
 
 interface GuideListProps {
-  guides: Guide[];
-  onUpdateStatus: (id: string) => void;
   onViewHistory: (guide: Guide) => void;
 }
 
-const GuideList: React.FC<GuideListProps> = ({
-  guides,
-  onUpdateStatus,
-  onViewHistory,
-}) => {
+const GuideList: React.FC<GuideListProps> = ({ onViewHistory }) => {
+  const guides = useSelector((state: RootState) => state.guides.guides);
+  const dispatch = useDispatch();
+//states
   const getBadgeClass = (estado: string) => {
     if (estado === 'Pendiente') return 'badge--pending';
     if (estado === 'En transito') return 'badge--transit';
@@ -50,7 +50,7 @@ const GuideList: React.FC<GuideListProps> = ({
                 <td className="table__cell">
                   <button
                     className="btn btn--small"
-                    onClick={() => onUpdateStatus(guide.id)}
+                    onClick={() => dispatch(updateGuideStatus(guide.id))}
                     disabled={guide.estado === 'Entregado'}
                   >
                     Actualizar
