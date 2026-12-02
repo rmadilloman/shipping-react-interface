@@ -15,7 +15,7 @@ const HistoryModal: React.FC<HistoryModalProps> = ({ guide, onClose }) => {
       >
         <div className="modal__header">
           <h3 className="modal__title">Historial de la Guia</h3>
-          <button className="modal__close" onClick={onClose}>
+          <button className="modal__close" aria-label="Cerrar Historial" onClick={onClose}>
             &times;
           </button>
         </div>
