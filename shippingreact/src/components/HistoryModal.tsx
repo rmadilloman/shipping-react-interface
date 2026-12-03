@@ -8,7 +8,7 @@ interface HistoryModalProps {
 
 const HistoryModal: React.FC<HistoryModalProps> = ({ guide, onClose }) => {
   return (
-    <div className="modal modal--active" onClick={onClose}>
+    <div className="modal modal--active" role="dialog" onClick={onClose}>
       <div
         className="modal__content"
         onClick={(e) => e.stopPropagation()}
