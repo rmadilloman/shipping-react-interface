@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/shipping-react-interface/static/css/main.4d70a093.css",
+    "main.js": "/shipping-react-interface/static/js/main.11bb565f.js",
+    "index.html": "/shipping-react-interface/index.html",
+    "main.4d70a093.css.map": "/shipping-react-interface/static/css/main.4d70a093.css.map",
+    "main.11bb565f.js.map": "/shipping-react-interface/static/js/main.11bb565f.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.4d70a093.css",
+    "static/js/main.11bb565f.js"
+  ]
+}
