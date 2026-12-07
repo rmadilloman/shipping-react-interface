@@ -5,7 +5,7 @@ const Footer: React.FC = () => {
     <footer className="footer">
       <div className="footer__container">
         <div className="footer__logo">
-          <img src="/logo-dark.png" alt="Hound Express" className="footer__logo-img" />
+          <img src={`${process.env.PUBLIC_URL}/logo-dark.png`} alt="Hound Express" className="footer__logo-img" />
         </div>
 
         <div className="footer__links">

@@ -7,9 +7,20 @@ import GuideList from './components/GuideList';
 import HistoryModal from './components/HistoryModal';
 import Footer from './components/Footer';
 import { Guide } from './components/types/Guide';
-import './App.css';
 
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { fetchGuides } from './store/guidesSlice';
+import { AppDispatch } from './store/store';
+
+import './App.css';
 function App() {
+  const dispatch = useDispatch<AppDispatch>();
+
+  useEffect(() => {
+    dispatch(fetchGuides());
+  }, [dispatch]);
+  
   const [selectedGuide, setSelectedGuide] = useState<Guide | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 

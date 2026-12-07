@@ -5,7 +5,7 @@ const Header: React.FC = () => {
     <header className="header">
       <div className="header__container">
         <div className="header__logo">
-          <img src="/logo-dark.png" alt="Hound Express Logo" className="header__logo-img" />
+          <img src={`${process.env.PUBLIC_URL}/logo-dark.png`} alt="Hound Express Logo" className="header__logo-img" />
         </div>
 
         <nav className="header__nav">

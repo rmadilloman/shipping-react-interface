@@ -1,150 +1,119 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addGuide } from '../store/guidesSlice';
-import { RootState } from '../store/store';
-import { Guide, GuideStatus } from './types/Guide';
+import { createGuide } from '../store/guidesSlice';
+import { RootState, AppDispatch } from '../store/store';
+import { GuideStatus } from './types/Guide';
 
 const GuideForm: React.FC = () => {
-  const dispatch = useDispatch();
-  const existingGuides = useSelector((state: RootState) => state.guides.guides);
+  const dispatch = useDispatch<AppDispatch>();
+  const { guides } = useSelector((state: RootState) => state.guides);
 
-  const [numeroGuia, setNumeroGuia] = useState('');
-  const [origen, setOrigen] = useState('');
-  const [destino, setDestino] = useState('');
-  const [destinatario, setDestinatario] = useState('');
-  const [fecha, setFecha] = useState('');
-  const [estado, setEstado] = useState<GuideStatus | ''>('');
+  const [trackingNumber, setTrackingNumber] = useState('');
+  const [origin, setOrigin] = useState('');
+  const [destination, setDestination] = useState('');
+  const [currentStatus, setCurrentStatus] = useState<GuideStatus | ''>('');
   const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
-    if (!numeroGuia || !origen || !destino || !destinatario || !fecha || !estado) {
+    if (!trackingNumber || !origin || !destination || !currentStatus) {
       setError('Todos los campos son obligatorios.');
       return;
     }
 
-    const exists = existingGuides.some(
-      (g) => g.id.toLowerCase() === numeroGuia.toLowerCase()
+    const exists = guides.some(
+      (g) => g.trackingNumber.toLowerCase() === trackingNumber.toLowerCase()
     );
 
     if (exists) {
-      setError('El numero de guia ya existe. Debe ser unico.');
+      setError('El número de guía ya existe.');
       return;
     }
 
-    const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    try {
+      await dispatch(
+        createGuide({
+          trackingNumber,
+          origin,
+          destination,
+          currentStatus: currentStatus as GuideStatus,
+        })
+      ).unwrap();
 
-    const newGuide: Guide = {
-      id: numeroGuia,
-      estado: estado as GuideStatus,
-      origen,
-      destino,
-      destinatario,
-      fechaCreacion: fecha,
-      ultimaActualizacion: fecha,
-      historial: [{ estado: estado as GuideStatus, fecha: now }],
-    };
-
-    dispatch(addGuide(newGuide));
-
-    // Reset form
-    setNumeroGuia('');
-    setOrigen('');
-    setDestino('');
-    setDestinatario('');
-    setFecha('');
-    setEstado('');
+      // Reset form
+      setTrackingNumber('');
+      setOrigin('');
+      setDestination('');
+      setCurrentStatus('');
+    } catch (err) {
+      setError('Error al registrar la guía. Intenta de nuevo.');
+    }
   };
 
   return (
     <section id="registro" className="section">
-      <h2 className="section__title">Registro de Guias</h2>
+      <h2 className="section__title">Registro de Guías</h2>
 
       <form className="form" onSubmit={handleSubmit}>
         {error && <div className="form__error">{error}</div>}
 
         <div className="form__group">
-          <label htmlFor="numeroGuia" className="form__label">Numero de Guia</label>
+          <label htmlFor="trackingNumber" className="form__label">Número de Guía</label>
           <input
-            id="numeroGuia"
+            id="trackingNumber"
             type="text"
             className="form__input"
-            value={numeroGuia}
-            onChange={(e) => setNumeroGuia(e.target.value)}
+            value={trackingNumber}
+            onChange={(e) => setTrackingNumber(e.target.value)}
             placeholder="Ej: HE-458921"
           />
         </div>
 
         <div className="form__row">
           <div className="form__group">
-            <label htmlFor="origen" className="form__label">Origen</label>
+            <label htmlFor="origin" className="form__label">Origen</label>
             <input
-              id="origen"
+              id="origin"
               type="text"
               className="form__input"
-              value={origen}
-              onChange={(e) => setOrigen(e.target.value)}
+              value={origin}
+              onChange={(e) => setOrigin(e.target.value)}
               placeholder="Ciudad de origen"
             />
           </div>
 
           <div className="form__group">
-            <label htmlFor="destino" className="form__label">Destino</label>
+            <label htmlFor="destination" className="form__label">Destino</label>
             <input
-              id="destino"
+              id="destination"
               type="text"
               className="form__input"
-              value={destino}
-              onChange={(e) => setDestino(e.target.value)}
+              value={destination}
+              onChange={(e) => setDestination(e.target.value)}
               placeholder="Ciudad de destino"
             />
           </div>
         </div>
 
         <div className="form__group">
-          <label htmlFor="destinatario" className="form__label">Destinatario</label>
-          <input
-            id="destinatario"
-            type="text"
-            className="form__input"
-            value={destinatario}
-            onChange={(e) => setDestinatario(e.target.value)}
-            placeholder="Nombre completo"
-          />
-        </div>
-
-        <div className="form__row">
-          <div className="form__group">
-            <label htmlFor="fecha" className="form__label">Fecha de creacion</label>
-            <input
-              id="fecha"
-              type="date"
-              className="form__input"
-              value={fecha}
-              onChange={(e) => setFecha(e.target.value)}
-            />
-          </div>
-
-          <div className="form__group">
-            <label htmlFor="estado" className="form__label">Estado inicial</label>
-            <select
-              id="estado"
-              className="form__select"
-              value={estado}
-              onChange={(e) => setEstado(e.target.value as GuideStatus | '')}
-            >
-              <option value="">Selecciona un estado</option>
-              <option value="Pendiente">Pendiente</option>
-              <option value="En transito">En transito</option>
-              <option value="Entregado">Entregado</option>
-            </select>
-          </div>
+          <label htmlFor="currentStatus" className="form__label">Estado inicial</label>
+          <select
+            id="currentStatus"
+            className="form__select"
+            value={currentStatus}
+            onChange={(e) => setCurrentStatus(e.target.value as GuideStatus | '')}
+          >
+            <option value="">Selecciona un estado</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En transito">En tránsito</option>
+            <option value="Entregado">Entregado</option>
+          </select>
         </div>
 
         <button type="submit" className="btn btn--primary">
-          Registrar Guia
+          Registrar Guía
         </button>
       </form>
     </section>
